@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Poppins', 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.03125rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.25;
+
+  --color-amber-50: #fcf9ef;
+  --color-amber-100: #f7efd4;
+  --color-amber-200: #eedca5;
+  --color-amber-300: #e3c46e;
+  --color-amber-400: #d4af37;
+  --color-amber-500: #c59b27;
+  --color-amber-600: #a87f19;
+  --color-amber-700: #876312;
+  --color-amber-800: #6b4d0f;
+  --color-amber-900: #543c0c;
+  --color-amber-950: #332305;
+
+  --color-yellow-50: #fcf9ef;
+  --color-yellow-100: #f7efd4;
+  --color-yellow-200: #eedca5;
+  --color-yellow-300: #e3c46e;
+  --color-yellow-400: #d4af37;
+  --color-yellow-500: #c59b27;
+  --color-yellow-600: #b0891c;
+  --color-yellow-700: #876312;
+  --color-yellow-800: #6b4d0f;
+  --color-yellow-900: #543c0c;
+  --color-yellow-950: #332305;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    background-color: #f7f5f0;
+    color: #18181b;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #c59b27;
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+  }
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(244, 240, 230, 0.7);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d4d4d8;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c59b27;
+  }
+}
+
+.panel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #d4af37 #f3efe4;
+}
+
+@media print {
+  @page {
+    margin: 5mm;
+  }
+  html, body, #root {
+    height: auto !important;
+    overflow: visible !important;
+  }
+  html {
+    font-size: 13px;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .tag-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+  .thermal-sheet {
+    border: none !important;
+    padding: 0 !important;
+  }
+  .thermal-roll-58 .thermal-tags-grid,
+  .thermal-roll-80 .thermal-tags-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 5mm !important;
+  }
+  .thermal-roll-58 .thermal-tag {
+    width: 52mm !important;
+    max-width: 52mm !important;
+    padding: 2mm !important;
+    border: 1px solid #000000 !important;
+    border-radius: 0 !important;
+  }
+  .thermal-roll-80 .thermal-tag {
+    width: 72mm !important;
+    max-width: 72mm !important;
+    padding: 3mm !important;
+    border: 1px solid #000000 !important;
+    border-radius: 0 !important;
+  }
+}
